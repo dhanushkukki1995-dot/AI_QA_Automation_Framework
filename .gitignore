@@ -1,0 +1,41 @@
+
+# File: .gitignore
+# Module: Version Control
+# Description: Excludes sensitive files, caches and generated execution artifacts.
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+.venv/
+venv/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+
+# Testing and code quality caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Generated execution artifacts
+reports/
+logs/
+screenshots/
+videos/
+test-results/
+playwright-report/
+
+# Temporary and backup files
+*.tmp
+*.bak
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db

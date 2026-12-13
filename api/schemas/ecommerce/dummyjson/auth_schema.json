@@ -1,0 +1,41 @@
+
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "DummyJSON Authentication Response",
+    "type": "object",
+    "required": [
+        "id",
+        "username",
+        "accessToken",
+        "refreshToken"
+    ],
+    "properties": {
+        "id": {
+            "type": "integer",
+            "minimum": 1
+        },
+        "username": {
+            "type": "string",
+            "minLength": 1
+        },
+        "accessToken": {
+            "type": "string",
+            "minLength": 1
+        },
+        "refreshToken": {
+            "type": "string",
+            "minLength": 1
+        },
+        "email": {
+            "type": "string",
+            "format": "email"
+        },
+        "firstName": {
+            "type": "string"
+        },
+        "lastName": {
+            "type": "string"
+        }
+    },
+    "additionalProperties": true
+}

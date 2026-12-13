@@ -1,0 +1,14 @@
+{
+    "python.terminal.useEnvFile": true,
+    "python.analysis.extraPaths": ["${workspaceFolder}"],
+    "cucumberautocomplete.steps": ["step_definitions/**/*.py"],
+    "cucumberautocomplete.syncfeatures": "features/**/*.feature",
+    "cucumberautocomplete.strictGherkinCompletion": true,
+    "cucumberautocomplete.smartSnippets": true,
+    "cucumberautocomplete.customParameters": [
+        {
+            "parameter": "{test_case_id}",
+            "value": ".*"
+        }
+    ]
+}

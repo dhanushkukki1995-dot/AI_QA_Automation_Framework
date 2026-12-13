@@ -1,0 +1,24 @@
+﻿# File: requirements.txt
+# Module: Framework Dependencies
+# Description: Pinned dependencies for consistent framework execution.
+
+# Test execution and BDD
+pytest==9.2.0
+pytest-bdd==9.0.1
+pytest-xdist==3.9.0
+
+# UI automation
+playwright==1.65.3
+
+# API and AI automation
+requests==2.34.2
+jsonschema==4.26.0
+
+# Reporting
+pytest-html==4.2.0
+
+# Environment and secret management
+python-dotenv==1.2.4
+
+# Code quality
+ruff==0.17.7

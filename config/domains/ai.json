@@ -1,0 +1,21 @@
+{
+    "domain": "ai",
+    "default_application": "ollama",
+    "applications": {
+        "ollama": {
+            "name": "Ollama",
+            "type": "ai",
+            "environments": {
+                "qa": {
+                    "base_url": "http://localhost:11434",
+                    "api_timeout_seconds": 180,
+                    "default_headers": {"Accept": "application/json"},
+                    "verify_ssl": true,
+                    "model": "llama3.2:3b",
+                    "temperature": 0,
+                    "stream": false
+                }
+            }
+        }
+    }
+}

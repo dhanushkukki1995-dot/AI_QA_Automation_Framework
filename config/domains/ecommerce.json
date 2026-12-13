@@ -1,0 +1,30 @@
+{
+    "domain": "ecommerce",
+    "default_application": "saucedemo",
+    "applications": {
+        "saucedemo": {
+            "name": "SauceDemo",
+            "environments": {
+                "qa": {
+                    "base_url": "https://www.saucedemo.com/",
+                    "timeout": 10000
+                }
+            },
+            "type": "ui"
+        },
+        "dummyjson": {
+            "name": "DummyJSON",
+            "type": "api",
+            "environments": {
+                "qa": {
+                    "base_url": "https://dummyjson.com",
+                    "api_timeout_seconds": 30,
+                    "default_headers": {
+                        "Accept": "application/json"
+                    },
+                    "verify_ssl": true
+                }
+            }
+        }
+    }
+}

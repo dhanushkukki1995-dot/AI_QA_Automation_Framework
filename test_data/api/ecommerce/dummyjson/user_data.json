@@ -1,0 +1,169 @@
+
+{
+    "TC_USER_001": {
+        "description": "Get user by valid ID",
+        "user_id": 1,
+        "expected": {
+            "status_code": 200,
+            "schema": "ecommerce/dummyjson/user_schema.json",
+            "fields": {
+                "id": 1
+            }
+        }
+    },
+    "TC_USER_002": {
+        "description": "Get users with pagination",
+        "params": {
+            "limit": 5,
+            "skip": 0
+        },
+        "expected": {
+            "status_code": 200,
+            "list_path": "users",
+            "list_size": 5
+        }
+    },
+    "TC_USER_003": {
+        "description": "Create a new user",
+        "payload": {
+            "firstName": "Automation",
+            "lastName": "Tester",
+            "age": 28,
+            "email": "automation@example.com"
+        },
+        "expected": {
+            "status_code": 201,
+            "fields": {
+                "firstName": "Automation",
+                "lastName": "Tester",
+                "age": 28,
+                "email": "automation@example.com"
+            },
+            "required_fields": [
+                "id"
+            ]
+        }
+    },
+    "TC_USER_004": {
+        "description": "Update an existing user",
+        "user_id": 1,
+        "payload": {
+            "firstName": "Updated",
+            "lastName": "Tester"
+        },
+        "expected": {
+            "status_code": 200,
+            "fields": {
+                "id": 1,
+                "firstName": "Updated",
+                "lastName": "Tester"
+            }
+        }
+    },
+    "TC_USER_005": {
+        "description": "Partially update a user",
+        "user_id": 1,
+        "payload": {
+            "age": 30
+        },
+        "expected": {
+            "status_code": 200,
+            "fields": {
+                "id": 1,
+                "age": 30
+            }
+        }
+    },
+    "TC_USER_006": {
+        "description": "Delete an existing user",
+        "user_id": 1,
+        "expected": {
+            "status_code": 200,
+            "fields": {
+                "id": 1,
+                "isDeleted": true
+            },
+            "required_fields": [
+                "deletedOn"
+            ]
+        }
+    },
+    "TC_USER_007": {
+        "description": "Search users by name",
+        "search_term": "Emily",
+        "expected": {
+            "status_code": 200,
+            "list_path": "users",
+            "non_empty": true
+        }
+    },
+    "TC_USER_008": {
+        "description": "Filter users by gender",
+        "key": "gender",
+        "value": "female",
+        "expected": {
+            "status_code": 200,
+            "list_path": "users",
+            "non_empty": true,
+            "item_fields": {
+                "gender": "female"
+            }
+        }
+    },
+    "TC_USER_009": {
+        "description": "Get carts associated with a user",
+        "user_id": 1,
+        "expected": {
+            "status_code": 200,
+            "required_fields": [
+                "carts",
+                "total"
+            ],
+            "list_path": "carts",
+            "item_fields": {
+                "userId": 1
+            }
+        }
+    },
+    "TC_USER_010": {
+        "description": "Get posts associated with a user",
+        "user_id": 1,
+        "expected": {
+            "status_code": 200,
+            "required_fields": [
+                "posts",
+                "total"
+            ],
+            "list_path": "posts",
+            "item_fields": {
+                "userId": 1
+            }
+        }
+    },
+    "TC_USER_011": {
+        "description": "Get todos associated with a user",
+        "user_id": 1,
+        "expected": {
+            "status_code": 200,
+            "required_fields": [
+                "todos",
+                "total"
+            ],
+            "list_path": "todos",
+            "item_fields": {
+                "userId": 1
+            }
+        }
+    },
+    "TC_USER_012": {
+        "description": "Get user using nonexistent ID",
+        "user_id": 999999,
+        "expected": {
+            "status_code": 404,
+            "schema": "ecommerce/dummyjson/error_schema.json",
+            "required_fields": [
+                "message"
+            ]
+        }
+    }
+}

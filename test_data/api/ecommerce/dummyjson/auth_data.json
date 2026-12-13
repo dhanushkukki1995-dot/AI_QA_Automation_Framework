@@ -1,0 +1,55 @@
+
+{
+    "TC_AUTH_001": {
+        "description": "Login with valid credentials",
+        "username_secret": "DUMMYJSON_QA_USERNAME",
+        "password_secret": "DUMMYJSON_QA_PASSWORD",
+        "expected": {
+            "status_code": 200,
+            "schema": "ecommerce/dummyjson/auth_schema.json",
+            "required_fields": [
+                "accessToken",
+                "refreshToken"
+            ]
+        }
+    },
+    "TC_AUTH_002": {
+        "description": "Get authenticated user details",
+        "username_secret": "DUMMYJSON_QA_USERNAME",
+        "password_secret": "DUMMYJSON_QA_PASSWORD",
+        "expected": {
+            "status_code": 200,
+            "schema": "ecommerce/dummyjson/user_schema.json"
+        }
+    },
+    "TC_AUTH_003": {
+        "description": "Refresh an authentication token",
+        "username_secret": "DUMMYJSON_QA_USERNAME",
+        "password_secret": "DUMMYJSON_QA_PASSWORD",
+        "expected": {
+            "status_code": 200,
+            "required_fields": [
+                "accessToken",
+                "refreshToken"
+            ]
+        }
+    },
+    "TC_AUTH_004": {
+        "description": "Access protected API without authentication",
+        "expected": {
+            "status_code": 401,
+            "schema": "ecommerce/dummyjson/error_schema.json"
+        }
+    },
+    "TC_AUTH_005": {
+        "description": "Login with invalid credentials",
+        "payload": {
+            "username": "invalid_automation_user",
+            "password": "invalid_automation_password"
+        },
+        "expected": {
+            "status_code": 400,
+            "schema": "ecommerce/dummyjson/error_schema.json"
+        }
+    }
+}

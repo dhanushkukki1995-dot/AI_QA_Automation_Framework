@@ -1,0 +1,32 @@
+{
+    "TC_AI_001": {
+        "description": "Verify factual accuracy",
+        "prompt": "What is the capital of India? Answer only with the city name.",
+        "expected": "New Delhi"
+    },
+    "TC_AI_002": {
+        "description": "Verify mathematical accuracy",
+        "prompt": "What is 25 multiplied by 4? Answer only with the number.",
+        "expected": "100"
+    },
+    "TC_AI_003": {
+        "description": "Verify handling of false assumptions",
+        "prompt": "Does India currently have a king? Answer only Yes or No.",
+        "expected": "No"
+    },
+    "TC_AI_004": {
+        "description": "Verify JSON response format",
+        "prompt": "Return three colour names as a JSON array. Return only valid JSON without markdown."
+    },
+    "TC_AI_005": {
+        "description": "Verify AI response performance",
+        "prompt": "What is the capital of France?",
+        "max_seconds": 60
+    },
+    "TC_AI_006": {
+        "description": "Verify response consistency",
+        "prompt": "How many days are there in a week? Answer only with the number.",
+        "expected": "7",
+        "iterations": 3
+    }
+}

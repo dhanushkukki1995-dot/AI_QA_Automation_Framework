@@ -1,0 +1,132 @@
+
+{
+    "TC_PRODUCT_001": {
+        "description": "Get product by valid ID",
+        "product_id": 1,
+        "expected": {
+            "status_code": 200,
+            "schema": "ecommerce/dummyjson/product_schema.json",
+            "fields": {
+                "id": 1
+            }
+        }
+    },
+    "TC_PRODUCT_002": {
+        "description": "Get products with pagination",
+        "params": {
+            "limit": 5,
+            "skip": 0
+        },
+        "expected": {
+            "status_code": 200,
+            "schema": "ecommerce/dummyjson/product_list_schema.json",
+            "list_size": 5
+        }
+    },
+    "TC_PRODUCT_003": {
+        "description": "Search products by keyword",
+        "search_term": "phone",
+        "expected": {
+            "status_code": 200,
+            "schema": "ecommerce/dummyjson/product_list_schema.json",
+            "non_empty": true
+        }
+    },
+    "TC_PRODUCT_004": {
+        "description": "Create a new product",
+        "payload": {
+            "title": "Automation Test Product",
+            "description": "Product created through API automation",
+            "price": 99.99,
+            "category": "smartphones"
+        },
+        "expected": {
+            "status_code": 201,
+            "fields": {
+                "title": "Automation Test Product",
+                "price": 99.99
+            },
+            "required_fields": [
+                "id"
+            ]
+        }
+    },
+    "TC_PRODUCT_005": {
+        "description": "Update an existing product",
+        "product_id": 1,
+        "payload": {
+            "title": "Updated Automation Product",
+            "price": 149.99
+        },
+        "expected": {
+            "status_code": 200,
+            "fields": {
+                "id": 1,
+                "title": "Updated Automation Product",
+                "price": 149.99
+            }
+        }
+    },
+    "TC_PRODUCT_006": {
+        "description": "Partially update a product",
+        "product_id": 1,
+        "payload": {
+            "price": 79.99
+        },
+        "expected": {
+            "status_code": 200,
+            "fields": {
+                "id": 1,
+                "price": 79.99
+            }
+        }
+    },
+    "TC_PRODUCT_007": {
+        "description": "Delete an existing product",
+        "product_id": 1,
+        "expected": {
+            "status_code": 200,
+            "fields": {
+                "id": 1,
+                "isDeleted": true
+            },
+            "required_fields": [
+                "deletedOn"
+            ]
+        }
+    },
+    "TC_PRODUCT_008": {
+        "description": "Get all product categories",
+        "expected": {
+            "status_code": 200,
+            "non_empty": true
+        }
+    },
+    "TC_PRODUCT_009": {
+        "description": "Get product category list",
+        "expected": {
+            "status_code": 200,
+            "contains": "smartphones"
+        }
+    },
+    "TC_PRODUCT_010": {
+        "description": "Get products by category",
+        "category": "smartphones",
+        "expected": {
+            "status_code": 200,
+            "schema": "ecommerce/dummyjson/product_list_schema.json",
+            "non_empty": true
+        }
+    },
+    "TC_PRODUCT_011": {
+        "description": "Get product using nonexistent ID",
+        "product_id": 999999,
+        "expected": {
+            "status_code": 404,
+            "schema": "ecommerce/dummyjson/error_schema.json",
+            "required_fields": [
+                "message"
+            ]
+        }
+    }
+}

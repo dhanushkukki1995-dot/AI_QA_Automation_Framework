@@ -1,0 +1,50 @@
+
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "DummyJSON User Response",
+    "type": "object",
+    "required": [
+        "id",
+        "firstName",
+        "lastName",
+        "username",
+        "email",
+        "age"
+    ],
+    "properties": {
+        "id": {
+            "type": "integer",
+            "minimum": 1
+        },
+        "firstName": {
+            "type": "string",
+            "minLength": 1
+        },
+        "lastName": {
+            "type": "string",
+            "minLength": 1
+        },
+        "username": {
+            "type": "string",
+            "minLength": 1
+        },
+        "email": {
+            "type": "string",
+            "format": "email"
+        },
+        "age": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "phone": {
+            "type": "string"
+        },
+        "address": {
+            "type": "object"
+        },
+        "company": {
+            "type": "object"
+        }
+    },
+    "additionalProperties": true
+}
