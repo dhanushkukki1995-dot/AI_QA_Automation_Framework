@@ -1,5 +1,9 @@
 # AI QA Automation Framework
 
+[![AI QA Automation Pipeline](https://github.com/dhanushkukki1995-dot/AI_QA_Automation_Framework/actions/workflows/automation.yml/badge.svg?branch=main)](https://github.com/dhanushkukki1995-dot/AI_QA_Automation_Framework/actions/workflows/automation.yml)
+
+**Build 1 — v1.0.0** | 41 scenarios | Final cloud regression: 41 passed, 0 warnings
+
 ## 1. Project Overview
 
 A scalable, modular and reusable hybrid automation framework designed to support UI, API and AI/LLM testing using Python and Behavior Driven Development (BDD).
@@ -17,13 +21,13 @@ The framework integrates traditional software testing and AI response validation
 | Pytest-BDD | Behavior Driven Development |
 | pytest-xdist | Parallel execution |
 | Gherkin | Feature and scenario definition |
-| Ollama | Local LLM execution |
+| Ollama | Local and CI runner LLM execution |
 | Llama 3.2 (3B) | AI model |
 | JSON | Configuration and test data |
 | JSON Schema | API response schema validation |
 | Ruff | Code quality checks |
 | Git | Version control |
-| GitHub Actions | CI/CD integration — planned |
+| GitHub Actions | Automated CI/CD and artifact publishing |
 | VS Code | Development environment |
 
 ## 3. Applications Under Test
@@ -35,7 +39,7 @@ The framework integrates traditional software testing and AI response validation
 | AI Automation | Ollama | 6 |
 | **Total** | | **41** |
 
-All 41 test cases passed in the confirmed local regression before parallel execution changes. See Section 14 for subsequent validation status.
+All 41 scenarios passed in the final GitHub Actions regression (pipeline #4). See Sections 14 and 15 for validation history.
 
 ## 4. Framework Architecture
 
@@ -58,6 +62,7 @@ All automation modules use centralized configuration, external test data, loggin
 ```text
 AI_QA_Automation_Framework/
 ├── .github/workflows/
+│   └── automation.yml
 ├── .vscode/
 ├── ai/
 │   ├── clients/
@@ -89,7 +94,6 @@ AI_QA_Automation_Framework/
 │   ├── ai/
 │   ├── api/
 │   └── ui/
-├── tests/
 ├── ui/
 │   ├── base/
 │   ├── locators/
@@ -130,6 +134,8 @@ AI_QA_Automation_Framework/
 - Parallel-safe screenshot and video capture.
 - Controller-managed artifact cleanup.
 - Sequential and parallel execution support.
+- GitHub-hosted CI/CD with independent UI, API and AI jobs.
+- Secure CI credential injection and downloadable execution artifacts.
 
 ## 7. UI Automation
 
@@ -186,7 +192,7 @@ Model: llama3.2:3b
 
 Endpoint: http://localhost:11434/api/generate
 
-AI automation directly communicates with a locally running LLM using API requests.
+AI automation directly communicates with Ollama using API requests. Ollama runs on the local machine for local execution and on the GitHub-hosted runner for CI execution.
 
 | Test Case | Validation |
 |---|---|
@@ -218,7 +224,7 @@ Scenario Outline: Verify AI response accuracy
 | Expected Answer | New Delhi |
 | Validation | Expected content is present in the AI response |
 
-The current implementation uses deterministic assertions for basic response validation. It does not claim comprehensive semantic accuracy or hallucination detection.
+The current implementation uses deterministic assertions for basic response validation. JSON validation checks syntax, consistency checks expected content across responses, and the performance scenario uses a 60-second threshold. Model responses themselves are not guaranteed deterministic. The framework does not claim comprehensive semantic accuracy or hallucination detection.
 
 Total scenarios: 6
 
@@ -227,7 +233,7 @@ Total scenarios: 6
 - Python 3.13
 - Git
 - Visual Studio Code
-- Ollama
+- Ollama (for local AI execution; installed automatically in CI)
 - Internet connectivity for public UI and API applications
 
 ## 11. Installation and Setup
@@ -287,7 +293,7 @@ Create the local environment configuration (if `.env` does not already exist):
 Copy-Item .env.example .env
 ```
 
-Configure the required environment variables in the local `.env` file.
+Configure `DUMMYJSON_QA_USERNAME` and `DUMMYJSON_QA_PASSWORD` in the local `.env` file.
 
 Never commit credentials or secrets to version control.
 
@@ -423,22 +429,120 @@ The controller clears previous screenshots, videos and logs before execution by 
 | API Automation (rerun) | 2 | 28/28 passed, confirmed by user |
 | Parallel failure evidence | 3 | Temporary validation completed, confirmed by user |
 
-The exact cause of the initial API timeouts remains unconfirmed. No timeout or automatic retry changes were introduced. Final combined regression confirmation after parallel execution changes is pending.
+The exact cause of the initial API timeouts remains unconfirmed. No timeout or automatic retry changes were introduced. The final post-parallel local combined regression was not separately confirmed; the complete cloud regression subsequently passed (Section 15).
 
 ## 15. CI/CD Integration
 
-GitHub Actions integration is planned to support automated test execution and report artifact publishing.
+GitHub Actions executes the framework on GitHub-hosted Ubuntu runners using Python 3.13. The workflow is defined in `.github/workflows/automation.yml`. No self-hosted runner or running local laptop is required.
 
-CI/CD configuration and execution instructions will be updated after successful implementation.
+### Workflow Architecture
+
+```mermaid
+flowchart TD
+    A[Push / Pull request / Manual trigger] --> B[Code quality validation]
+    B --> C[UI: Chromium, 3 workers]
+    B --> D[API: DummyJSON, 2 workers]
+    B --> E[AI: Ollama, sequential, manual only]
+    C --> F[UI artifacts]
+    D --> G[API artifacts]
+    E --> H[AI artifacts]
+```
+
+Each job checks out the repository, configures Python and installs the pinned direct dependencies. Ruff must pass before the automation jobs start. Jobs run in independent runner environments and can execute concurrently.
+
+### Triggers
+
+| Trigger | Ruff | UI | API | AI |
+|---|---|---|---|---|
+| Push to main | Yes | Yes | Yes | No |
+| Same-repository pull request to main | Yes | Yes | Yes | No |
+| Fork pull request to main | Yes | Yes | No | No |
+| Manual, run_ai enabled | Yes | Yes | Yes | Yes |
+| Manual, run_ai disabled | Yes | Yes | Yes | No |
+
+AI is manual initially to limit repeated model installation and runner usage. GitHub-hosted execution in a private repository consumes the account's Actions allowance.
+
+### Action Versions and Runtime
+
+| Action | Version |
+|---|---|
+| actions/checkout | v5 |
+| actions/setup-python | v6 |
+| actions/upload-artifact | v6 |
+
+These upgraded actions support Node.js 24. The workflow uses major-version references, not immutable commit SHA pins.
+
+### Secure Credential Configuration
+
+In the repository, navigate to **Settings → Secrets and variables → Actions → New repository secret** and configure:
+
+| Secret name | Purpose |
+|---|---|
+| DUMMYJSON_QA_USERNAME | DummyJSON authentication username |
+| DUMMYJSON_QA_PASSWORD | DummyJSON authentication password |
+
+Credentials are injected only into the API test execution step. The API job is skipped for fork pull requests. Workflow token permissions are restricted to `contents: read`. Do not commit `.env` or print credentials in logs. Only trusted contributors should be permitted to modify workflows that access secrets.
+
+### Job Execution Strategy
+
+| Job | Execution | Timeout |
+|---|---|---:|
+| Code quality | Ruff selected checks | 10 minutes |
+| UI | Chromium headless, 3 workers, retain failure video | 15 minutes |
+| API | Requests, 2 workers | 15 minutes |
+| AI | Ollama, sequential | 30 minutes |
+
+The UI job installs Chromium and its Linux dependencies. The API job uses repository secrets. The AI job installs Ollama, starts and checks its local HTTP service, pulls `llama3.2:3b`, verifies the model and runs six AI scenarios. The endpoint is local to the runner (`http://localhost:11434`), not the developer's machine. No paid LLM API key is required. The installer and model tag are not immutable version locks.
+
+### Manual Full Regression
+
+1. Open the repository's Actions tab.
+2. Select **AI QA Automation Pipeline**.
+3. Click **Run workflow** and select `main`.
+4. Enable **Execute Ollama AI automation** (`run_ai`).
+5. Run the workflow and inspect each job's test output.
+
+### CI Reports and Artifacts
+
+| Artifact package | Contents |
+|---|---|
+| ui-execution-artifacts | HTML report, logs and available screenshots/videos |
+| api-execution-artifacts | HTML report and logs |
+| ai-execution-artifacts | HTML report and logs |
+
+Artifact upload is attempted even after test failures. Retention is seven days. Open the workflow run's Summary, download the ZIP packages, extract them and open `execution_report.html` in a browser. Failure screenshots and videos may be absent when all tests pass. Worker-specific logs and consolidated BDD reports were verified in the final cloud run.
+
+### Verified CI/CD Results
+
+| Pipeline | Trigger | Result |
+|---|---|---|
+| #1 | Push | UI 7/7 and API 28/28 passed; AI intentionally skipped |
+| #2 | Manual | All 41 passed; Node.js 20 deprecation warnings |
+| #3 | Push | Code quality, UI and API jobs succeeded after action upgrades; AI skipped |
+| #4 | Manual | All 41 passed; zero warnings; three artifact packages verified |
+
+Final cloud regression (pipeline #4):
+
+| Module | Total | Passed | Failed | Skipped |
+|---|---:|---:|---:|---:|
+| UI | 7 | 7 | 0 | 0 |
+| API | 28 | 28 | 0 | 0 |
+| AI/LLM | 6 | 6 | 0 | 0 |
+| **Total** | **41** | **41** | **0** | **0** |
+
+**Pass rate: 100%. Warnings: 0.** Results and artifact contents were confirmed by the project owner. This is a verified run, not a guarantee of future public-service availability or model behavior. Pull-request triggers are configured but have not been separately demonstrated in the recorded runs.
+
+### Build 1 Release Status
+
+Target release: `v1.0.0` — hybrid UI, API and AI automation with parallel execution and GitHub Actions CI/CD. Final cloud regression and artifact verification are complete. Release publication follows the final documentation commit. The repository is currently private; badge and run details may require authorized GitHub access.
 
 ## 16. Future Enhancements
 
-- GitHub Actions CI/CD integration.
 - AI chatbot UI automation.
 - Extended AI response evaluation.
 - Prompt injection and security testing.
 - Additional AI model support.
-- Expanded application coverage.
+- Expanded application coverage, including inventory, cart, checkout and logout in the next build.
 
 ## 17. Author
 
