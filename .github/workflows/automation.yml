@@ -1,0 +1,162 @@
+# File: automation.yml
+# Module: CI/CD Integration
+# Description: GitHub Actions pipeline for UI, API and AI automation.
+
+name: AI QA Automation Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      run_ai:
+        description: Execute Ollama AI automation
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_VERSION: '3.13'
+
+jobs:
+  # Code quality validation
+  code-quality:
+    name: Code Quality Validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Validate code quality
+        run: python -m ruff check . --select E9,F401,F811,F821,F841
+
+  # UI automation
+  ui-automation:
+    name: UI Automation
+    needs: code-quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Install Chromium
+        run: python -m playwright install --with-deps chromium
+      - name: Execute UI tests
+        run: python -m pytest step_definitions/ui --domain ecommerce --application saucedemo --environment qa --browser chromium --mode headless --video retain-on-failure -n 3
+      - name: Publish UI artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-execution-artifacts
+          path: |
+            reports/
+            logs/
+            screenshots/
+            videos/
+          retention-days: 7
+          if-no-files-found: warn
+
+  # API automation
+  api-automation:
+    name: API Automation
+    needs: code-quality
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Execute API tests
+        env:
+          DUMMYJSON_QA_USERNAME: ${{ secrets.DUMMYJSON_QA_USERNAME }}
+          DUMMYJSON_QA_PASSWORD: ${{ secrets.DUMMYJSON_QA_PASSWORD }}
+        run: python -m pytest step_definitions/api --domain ecommerce --application dummyjson --environment qa --mode headless --video off -n 2
+      - name: Publish API artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-execution-artifacts
+          path: |
+            reports/
+            logs/
+          retention-days: 7
+          if-no-files-found: warn
+
+  # AI/LLM automation
+  ai-automation:
+    name: AI LLM Automation
+    needs: code-quality
+    if: github.event_name == 'workflow_dispatch' && inputs.run_ai
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Install Ollama
+        run: |
+          curl -fsSL https://ollama.com/install.sh -o /tmp/ollama-install.sh
+          sh /tmp/ollama-install.sh
+      - name: Start and verify Ollama
+        run: |
+          if ! curl -fsS http://localhost:11434/api/tags > /dev/null; then
+            nohup ollama serve > /tmp/ollama-server.log 2>&1 &
+          fi
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://localhost:11434/api/tags > /dev/null; then
+              echo "Ollama is ready"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Ollama failed to start"
+          exit 1
+      - name: Download AI model
+        run: ollama pull llama3.2:3b
+      - name: Verify AI model
+        run: ollama list
+      - name: Execute AI tests
+        run: python -m pytest step_definitions/ai --domain ai --application ollama --environment qa --mode headless --video off -n 0
+      - name: Publish AI artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-execution-artifacts
+          path: |
+            reports/
+            logs/
+          retention-days: 7
+          if-no-files-found: warn
+          
