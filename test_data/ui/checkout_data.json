@@ -1,0 +1,37 @@
+
+{
+  "TC_CHECKOUT_001": {
+    "description": "Verify mandatory first name validation",
+    "products_to_add": ["Sauce Labs Backpack"],
+    "first_name": "",
+    "last_name": "Tester",
+    "postal_code": "560001",
+    "expected_error": "Error: First Name is required"
+  },
+  "TC_CHECKOUT_002": {
+    "description": "Verify checkout order summary and price calculation",
+    "products_to_add": ["Sauce Labs Backpack", "Sauce Labs Bike Light"],
+    "first_name": "Automation",
+    "last_name": "Tester",
+    "postal_code": "560001",
+    "expected_page_title": "Checkout: Overview",
+    "expected_products": [
+      {"name": "Sauce Labs Backpack", "price": "$29.99"},
+      {"name": "Sauce Labs Bike Light", "price": "$9.99"}
+    ],
+    "expected_product_count": 2,
+    "expected_subtotal": "39.98",
+    "expected_tax": "3.20",
+    "expected_total": "43.18"
+  },
+  "TC_CHECKOUT_003": {
+    "description": "Verify successful order placement",
+    "products_to_add": ["Sauce Labs Backpack"],
+    "first_name": "Automation",
+    "last_name": "Tester",
+    "postal_code": "560001",
+    "expected_page_title": "Checkout: Complete!",
+    "expected_confirmation_header": "Thank you for your order!",
+    "expected_confirmation_message": "Your order has been dispatched, and will arrive just as fast as the pony can get there!"
+  }
+}

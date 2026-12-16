@@ -8,6 +8,7 @@ from api.validators.response_validator import ResponseValidator
 from core.exceptions import APIRequestError
 from core.utilities.test_data_manager import TestDataManager
 
+
 class UserService:
     TEST_DATA_FILE = "api/ecommerce/dummyjson/user_data.json"
 

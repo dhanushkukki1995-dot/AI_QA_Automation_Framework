@@ -3,7 +3,8 @@
 Module: AI Automation
 Description: BDD step definitions for AI chatbot validation.
 """
-from pytest_bdd import scenarios, given, when, then, parsers
+from pytest_bdd import given, parsers, scenarios, then, when
+
 from ai.clients.ollama_client import OllamaClient
 from ai.evaluators.response_evaluator import ResponseEvaluator
 from core.utilities.test_data_manager import TestDataManager

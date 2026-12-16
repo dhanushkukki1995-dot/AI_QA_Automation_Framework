@@ -1,0 +1,7 @@
+
+{
+  "TC_LOGOUT_001": {
+    "description": "Verify successful logout from SauceDemo",
+    "expected_url": "https://www.saucedemo.com/"
+  }
+}

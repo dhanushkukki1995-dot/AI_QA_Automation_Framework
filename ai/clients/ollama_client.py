@@ -4,8 +4,14 @@ Module: AI Automation
 Description: Reusable Ollama client for LLM communication and response processing.
 """
 from requests import exceptions as request_errors
+
 from api.clients.base_api_client import BaseAPIClient
-from core.exceptions import AIConnectionError, AITimeoutError, AIResponseError, AIExecutionError
+from core.exceptions import (
+    AIConnectionError,
+    AIExecutionError,
+    AIResponseError,
+    AITimeoutError,
+)
 from core.exceptions.exception_handler import ExceptionHandler
 from core.logging.logger_utils import LoggerUtils
 

@@ -4,6 +4,7 @@ Description: Maps authentication API BDD scenarios to reusable AuthService metho
 Module: Ecommerce - DummyJSON
 """
 from pytest_bdd import given, parsers, scenarios, then, when
+
 from api.services.ecommerce.dummyjson.auth_service import AuthService
 
 scenarios("api/ecommerce/dummyjson/auth.feature")

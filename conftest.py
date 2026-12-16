@@ -6,9 +6,9 @@ import json
 import re
 
 import pytest
-from ai.clients.ollama_client import OllamaClient
 from playwright.sync_api import sync_playwright
 
+from ai.clients.ollama_client import OllamaClient
 from api.clients.base_api_client import BaseAPIClient
 from api.services.ecommerce.dummyjson.auth_service import AuthService
 from api.services.ecommerce.dummyjson.product_service import ProductService
@@ -43,6 +43,9 @@ from core.logging.logger_utils import LoggerUtils
 from core.utilities.artifact_utils import ArtifactUtils
 from core.utilities.screenshot_utils import ScreenshotUtils
 from core.utilities.video_utils import VideoUtils
+from ui.pages.cart_page import CartPage
+from ui.pages.checkout_page import CheckoutPage
+from ui.pages.inventory_page import InventoryPage
 from ui.pages.login_page import LoginPage
 
 # ==========================================
@@ -411,7 +414,17 @@ def page(browser, settings, request, framework_logger):
 def login_page(page):
     return LoginPage(page)
 
+@pytest.fixture
+def inventory_page(page) -> InventoryPage:
+    return InventoryPage(page)
 
+@pytest.fixture
+def cart_page(page) -> CartPage:
+    return CartPage(page)
+
+@pytest.fixture
+def checkout_page(page) -> CheckoutPage:
+    return CheckoutPage(page)
 # ==========================================
 # TEST RESULT AND SCREENSHOT HOOK
 # ==========================================

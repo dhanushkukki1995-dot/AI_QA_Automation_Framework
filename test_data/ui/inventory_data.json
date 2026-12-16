@@ -1,0 +1,19 @@
+
+{
+    "TC_PRODUCT_001": {
+        "description": "Verify all inventory products are displayed",
+        "expected_page_title": "Products",
+        "expected_product_count": 6
+    },
+    "TC_PRODUCT_002": {
+        "description": "Verify selected product details",
+        "product_name": "Sauce Labs Backpack",
+        "expected_product_name": "Sauce Labs Backpack",
+        "expected_price": "$29.99"
+    },
+    "TC_PRODUCT_003": {
+        "description": "Verify products are sorted by price from low to high",
+        "sort_value": "lohi",
+        "expected_sort_order": "ascending"
+    }
+}

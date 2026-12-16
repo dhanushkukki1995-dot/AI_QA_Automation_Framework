@@ -2,7 +2,7 @@
 
 [![AI QA Automation Pipeline](https://github.com/dhanushkukki1995-dot/AI_QA_Automation_Framework/actions/workflows/automation.yml/badge.svg?branch=main)](https://github.com/dhanushkukki1995-dot/AI_QA_Automation_Framework/actions/workflows/automation.yml)
 
-**Build 1 — v1.0.0** | 41 scenarios | Final cloud regression: 41 passed, 0 warnings
+**Build 2 — target v1.1.0** | 51 scenarios | Local regression: 51 passed | Build 2 cloud verification pending
 
 ## 1. Project Overview
 
@@ -34,12 +34,12 @@ The framework integrates traditional software testing and AI response validation
 
 | Module | Application | Test Cases |
 |---|---|---:|
-| UI Automation | SauceDemo | 7 |
+| UI Automation | SauceDemo | 17 |
 | API Automation | DummyJSON | 28 |
 | AI Automation | Ollama | 6 |
-| **Total** | | **41** |
+| **Total** | | **51** |
 
-All 41 scenarios passed in the final GitHub Actions regression (pipeline #4). See Sections 14 and 15 for validation history.
+All 51 Build 2 scenarios passed in local regression on 15 December 2026. Build 1 passed all 41 scenarios in GitHub Actions (pipeline #4). Build 2 cloud verification is pending. See Sections 14 and 15 for validation history.
 
 ## 4. Framework Architecture
 
@@ -85,19 +85,43 @@ AI_QA_Automation_Framework/
 │   ├── ai/
 │   ├── api/
 │   └── ui/
+│       ├── login.feature
+│       ├── inventory.feature
+│       ├── cart.feature
+│       ├── checkout.feature
+│       └── logout.feature
 ├── hooks/
 ├── step_definitions/
 │   ├── ai/
 │   ├── api/
 │   └── ui/
+│       ├── conftest.py
+│       ├── test_login_steps.py
+│       ├── test_inventory_steps.py
+│       ├── test_cart_steps.py
+│       ├── test_checkout_steps.py
+│       └── test_logout_steps.py
 ├── test_data/
 │   ├── ai/
 │   ├── api/
 │   └── ui/
+│       ├── login_data.json
+│       ├── inventory_data.json
+│       ├── cart_data.json
+│       ├── checkout_data.json
+│       └── logout_data.json
 ├── ui/
 │   ├── base/
 │   ├── locators/
+│   │   ├── login_locators.py
+│   │   ├── inventory_locators.py
+│   │   ├── cart_locators.py
+│   │   └── checkout_locators.py
 │   └── pages/
+│       ├── login_page.py
+│       ├── inventory_page.py
+│       ├── cart_page.py
+│       └── checkout_page.py
 ├── .env.example
 ├── .gitignore
 ├── conftest.py
@@ -143,12 +167,16 @@ Application: https://www.saucedemo.com/
 
 UI automation is implemented using Playwright and the Page Object Model.
 
-Test coverage:
+| UI Module | Test Cases | Coverage |
+|---|---:|---|
+| Login | 7 | Successful login, invalid credentials, missing fields and locked user |
+| Inventory | 3 | Product listing, product details and price sorting |
+| Cart | 3 | Single product, multiple products and product removal |
+| Checkout | 3 | Required field validation, order summary and order completion |
+| Logout | 1 | Successful logout |
+| **Total** | **17** | |
 
-- Successful login.
-- Unsuccessful login.
-- Invalid credentials.
-- Login field validation.
+UI scenarios use reusable page methods, dedicated XPath locators, shared BDD steps and external JSON test data.
 
 Supported browsers:
 
@@ -156,7 +184,7 @@ Supported browsers:
 - Firefox
 - WebKit
 
-Total scenarios: 7
+Total scenarios: 17
 
 ## 8. API Automation
 
@@ -341,10 +369,10 @@ Sequential execution remains the default. Use `-n` to specify the number of pyte
 
 | Automation Type | Recommended Workers | Test Scenarios |
 |---|---:|---:|
-| UI | 3 | 7 |
+| UI | 3 | 17 |
 | API | 2 | 28 |
 | AI/LLM | Sequential | 6 |
-| **Total** | | **41** |
+| **Total** | | **51** |
 
 Run the following commands separately, in order, to execute the full regression while preserving artifacts between modules.
 
@@ -408,6 +436,19 @@ The controller clears previous screenshots, videos and logs before execution by 
 - No controlled sequential-versus-parallel performance benchmark has been completed.
 
 ## 14. Local Regression Results
+
+### Build 2 — Final Local Regression (15 December 2026)
+
+| Module | Workers | Total | Passed | Failed | Duration |
+|---|---:|---:|---:|---:|---:|
+| UI Automation | 3 | 17 | 17 | 0 | 14.31 s |
+| API Automation | 2 | 28 | 28 | 0 | 11.17 s |
+| AI/LLM Automation | Sequential | 6 | 6 | 0 | 23.50 s |
+| **Total** | | **51** | **51** | **0** | **48.98 s** |
+
+**Pass rate: 100%.** No errors or skipped scenarios were reported. UI ran in Chromium headed mode with failure video retention; API and AI ran headless with video disabled. Durations are the sum of three separately reported executions, not a single wall-clock measurement. Results were verified from the local HTML reports.
+
+### Build 1 — Historical Local Validation
 
 ### Confirmed Baseline Before Parallel Execution Changes
 
@@ -512,7 +553,7 @@ The UI job installs Chromium and its Linux dependencies. The API job uses reposi
 
 Artifact upload is attempted even after test failures. Retention is seven days. Open the workflow run's Summary, download the ZIP packages, extract them and open `execution_report.html` in a browser. Failure screenshots and videos may be absent when all tests pass. Worker-specific logs and consolidated BDD reports were verified in the final cloud run.
 
-### Verified CI/CD Results
+### Verified Build 1 CI/CD Results
 
 | Pipeline | Trigger | Result |
 |---|---|---|
@@ -521,7 +562,7 @@ Artifact upload is attempted even after test failures. Retention is seven days. 
 | #3 | Push | Code quality, UI and API jobs succeeded after action upgrades; AI skipped |
 | #4 | Manual | All 41 passed; zero warnings; three artifact packages verified |
 
-Final cloud regression (pipeline #4):
+Build 1 final cloud regression (pipeline #4):
 
 | Module | Total | Passed | Failed | Skipped |
 |---|---:|---:|---:|---:|
@@ -534,7 +575,11 @@ Final cloud regression (pipeline #4):
 
 ### Build 1 Release Status
 
-Target release: `v1.0.0` — hybrid UI, API and AI automation with parallel execution and GitHub Actions CI/CD. Final cloud regression and artifact verification are complete. Release publication follows the final documentation commit. The repository is currently private; badge and run details may require authorized GitHub access.
+Target release: `v1.0.0` — hybrid UI, API and AI automation with parallel execution and GitHub Actions CI/CD. Final cloud regression and artifact verification are complete. Release publication has not been confirmed.
+
+### Build 2 Release Status
+
+Target release: `v1.1.0` — expanded SauceDemo coverage for inventory, cart, checkout and logout. All 51 local scenarios passed. GitHub Actions verification and release publication are pending. Repository visibility has not been confirmed; badge and run details may require authorized access.
 
 ## 16. Future Enhancements
 
@@ -542,12 +587,10 @@ Target release: `v1.0.0` — hybrid UI, API and AI automation with parallel exec
 - Extended AI response evaluation.
 - Prompt injection and security testing.
 - Additional AI model support.
-- Expanded application coverage, including inventory, cart, checkout and logout in the next build.
+- Further application and end-to-end workflow coverage.
 
 ## 17. Author
 
 **Dhanush Ramesh**
 
 Senior QA Engineer
-
-Focus Areas: Software Quality Assurance, UI Automation, API Automation and AI/LLM Testing.

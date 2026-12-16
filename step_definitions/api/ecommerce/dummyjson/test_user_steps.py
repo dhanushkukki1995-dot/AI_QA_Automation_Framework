@@ -3,8 +3,9 @@ File: test_user_steps.py
 Description: Maps User API BDD scenarios to reusable UserService methods.
 Module: Ecommerce - DummyJSON
 """
-from api.services.ecommerce.dummyjson.user_service import UserService
 from pytest_bdd import given, parsers, scenarios, then, when
+
+from api.services.ecommerce.dummyjson.user_service import UserService
 
 scenarios("api/ecommerce/dummyjson/user.feature")
 

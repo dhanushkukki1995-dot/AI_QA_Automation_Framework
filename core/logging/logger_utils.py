@@ -7,7 +7,15 @@ import logging
 from datetime import datetime
 from pathlib import Path
 from uuid import uuid4
-from config.settings.framework_config import CONSOLE_LOGGING, FILE_LOGGING, LOG_DATE_FORMAT, LOG_DIR, LOG_FORMAT
+
+from config.settings.framework_config import (
+    CONSOLE_LOGGING,
+    FILE_LOGGING,
+    LOG_DATE_FORMAT,
+    LOG_DIR,
+    LOG_FORMAT,
+)
+
 
 class LoggerUtils:
     LOGGER_NAME = "AI_QA_Framework"

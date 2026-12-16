@@ -1,0 +1,29 @@
+
+{
+    "TC_CART_001": {
+        "description": "Verify adding a single product to the cart",
+        "products_to_add": ["Sauce Labs Backpack"],
+        "expected_products": [
+            {"name": "Sauce Labs Backpack", "price": "$29.99"}
+        ],
+        "expected_cart_count": 1
+    },
+    "TC_CART_002": {
+        "description": "Verify adding multiple products to the cart",
+        "products_to_add": ["Sauce Labs Backpack", "Sauce Labs Bike Light"],
+        "expected_products": [
+            {"name": "Sauce Labs Backpack", "price": "$29.99"},
+            {"name": "Sauce Labs Bike Light", "price": "$9.99"}
+        ],
+        "expected_cart_count": 2
+    },
+    "TC_CART_003": {
+        "description": "Verify removing a product from the cart",
+        "products_to_add": ["Sauce Labs Backpack", "Sauce Labs Bike Light"],
+        "product_to_remove": "Sauce Labs Backpack",
+        "expected_products": [
+            {"name": "Sauce Labs Bike Light", "price": "$9.99"}
+        ],
+        "expected_cart_count": 1
+    }
+}

@@ -8,6 +8,7 @@ from api.validators.response_validator import ResponseValidator
 from core.utilities.secret_manager import SecretManager
 from core.utilities.test_data_manager import TestDataManager
 
+
 class AuthService:
     TEST_DATA_FILE = "api/ecommerce/dummyjson/auth_data.json"
 

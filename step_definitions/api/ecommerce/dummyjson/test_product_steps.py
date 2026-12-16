@@ -1,5 +1,6 @@
-from api.services.ecommerce.dummyjson.product_service import ProductService
 from pytest_bdd import given, parsers, scenarios, then, when
+
+from api.services.ecommerce.dummyjson.product_service import ProductService
 
 scenarios("api/ecommerce/dummyjson/product.feature")
 
