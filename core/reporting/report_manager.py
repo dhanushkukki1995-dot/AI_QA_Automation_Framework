@@ -1,3 +1,4 @@
+"""Validate report paths and create a separate directory for each run."""
 import re
 from datetime import UTC, datetime
 from uuid import uuid4
@@ -25,7 +26,7 @@ class ReportManager:
     @staticmethod
     def validate_path_component(value):
         if not isinstance(value, str):
-            raise ValueError("Invalid report path component")
+            raise TypeError("Report path component must be a string")
 
         if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}", value):
             raise ValueError(f"Invalid report path component: {value}")

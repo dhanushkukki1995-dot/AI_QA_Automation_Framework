@@ -8,11 +8,6 @@ import re
 import pytest
 from playwright.sync_api import sync_playwright
 
-from ai.clients.ollama_client import OllamaClient
-from api.clients.base_api_client import BaseAPIClient
-from api.services.ecommerce.dummyjson.auth_service import AuthService
-from api.services.ecommerce.dummyjson.product_service import ProductService
-from api.services.ecommerce.dummyjson.user_service import UserService
 from config.settings.framework_config import (
     CLEAR_ARTIFACTS_BEFORE_RUN,
     DEFAULT_API_TIMEOUT_SECONDS,
@@ -43,10 +38,7 @@ from core.logging.logger_utils import LoggerUtils
 from core.utilities.artifact_utils import ArtifactUtils
 from core.utilities.screenshot_utils import ScreenshotUtils
 from core.utilities.video_utils import VideoUtils
-from ui.pages.cart_page import CartPage
-from ui.pages.checkout_page import CheckoutPage
-from ui.pages.inventory_page import InventoryPage
-from ui.pages.login_page import LoginPage
+from tests.api.clients.base_api_client import BaseAPIClient
 
 # ==========================================
 # COMMAND LINE EXECUTION OPTIONS
@@ -133,7 +125,7 @@ def pytest_sessionstart(session):
         try:
             ArtifactUtils.clear_execution_artifacts()
             print("\n[FRAMEWORK] Previous screenshots, videos and logs cleared.")
-        except Exception as error:
+        except (OSError, ValueError, RuntimeError) as error:
             ExceptionHandler._handle_safely(error, "Clear execution artifacts", "Session")
             pytest.exit("Artifact cleanup failed", returncode=1)
 
@@ -399,32 +391,12 @@ def page(browser, settings, request, framework_logger):
 
                 framework_logger.info("Video saved: %s", video_path)
 
-        except Exception as error:
+        except Exception as error:  # noqa: BLE001 - Preserve the test outcome if video processing fails.
             request.node.framework_video_error = True
 
             _record_artifact_error(request.node, error, "Process failure video")
 
 
-# ==========================================
-# PAGE OBJECT FIXTURES
-# ==========================================
-
-
-@pytest.fixture
-def login_page(page):
-    return LoginPage(page)
-
-@pytest.fixture
-def inventory_page(page) -> InventoryPage:
-    return InventoryPage(page)
-
-@pytest.fixture
-def cart_page(page) -> CartPage:
-    return CartPage(page)
-
-@pytest.fixture
-def checkout_page(page) -> CheckoutPage:
-    return CheckoutPage(page)
 # ==========================================
 # TEST RESULT AND SCREENSHOT HOOK
 # ==========================================
@@ -504,7 +476,7 @@ def pytest_runtest_makereport(item, call):
 
             report.sections.append(("Failure Screenshot", str(screenshot_path)))
 
-    except Exception as error:
+    except Exception as error:  # noqa: BLE001 - A screenshot error must not replace the original failure.
         _record_artifact_error(item, error, "Capture failure screenshot")
         report.sections.append(("Screenshot Capture Error", "Screenshot capture failed."))
 
@@ -526,30 +498,3 @@ def api_client(settings):
 
     with BaseAPIClient(settings) as client:
         yield client
-
-
-@pytest.fixture(scope="function")
-def product_service(api_client):
-    """Provide the product API service."""
-
-    return ProductService(api_client)
-
-
-@pytest.fixture(scope="function")
-def user_service(api_client):
-    """Provide the user API service."""
-
-    return UserService(api_client)
-
-
-@pytest.fixture(scope="function")
-def auth_service(api_client):
-    """Provide the authentication API service."""
-
-    return AuthService(api_client)
-
-# AI CLIENT FIXTURE
-@pytest.fixture(scope="function")
-def ollama_client(api_client: BaseAPIClient) -> OllamaClient:
-    """Provide a reusable Ollama client for each AI scenario."""
-    return OllamaClient(api_client)

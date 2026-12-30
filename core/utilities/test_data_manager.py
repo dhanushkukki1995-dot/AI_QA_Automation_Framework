@@ -1,3 +1,4 @@
+"""Load suite-specific JSON data and look up test cases by ID."""
 import json
 
 from config.settings.framework_config import PROJECT_ROOT
@@ -12,8 +13,12 @@ class TestDataManager:
     @classmethod
     def _load_json(cls, relative_path):
         try:
-            data_root = (PROJECT_ROOT / "test_data").resolve()
-            file_path = (data_root / relative_path).resolve()
+            # Keep logical paths such as ui/login_data.json stable across suite moves.
+            module, _, filename = str(relative_path).replace('\\', "/").partition("/")
+            if module not in {"ui", "api", "ai"} or not filename:
+                raise TestDataError("Expected a suite and a relative JSON path")
+            data_root = (PROJECT_ROOT / "tests" / module / "test_data").resolve()
+            file_path = (data_root / filename).resolve()
             if not file_path.is_relative_to(data_root):
                 raise TestDataError("Test data path must be inside test_data")
             with file_path.open("r", encoding="utf-8") as file:

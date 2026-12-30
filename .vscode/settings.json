@@ -1,8 +1,8 @@
 {
     "python.terminal.useEnvFile": true,
     "python.analysis.extraPaths": ["${workspaceFolder}"],
-    "cucumberautocomplete.steps": ["step_definitions/**/*.py"],
-    "cucumberautocomplete.syncfeatures": "features/**/*.feature",
+    "cucumberautocomplete.steps": ["tests/*/step_definitions/**/*.py", "tests/ui/conftest.py"],
+    "cucumberautocomplete.syncfeatures": "tests/*/features/**/*.feature",
     "cucumberautocomplete.strictGherkinCompletion": true,
     "cucumberautocomplete.smartSnippets": true,
     "cucumberautocomplete.customParameters": [
