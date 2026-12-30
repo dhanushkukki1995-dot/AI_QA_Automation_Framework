@@ -1,596 +1,217 @@
+![AI QA Automation Framework — Build 3. All 51 scenarios passed in local regression.](docs/assets/qa-overview.png)
+
+[![GitHub Actions on main](https://github.com/dhanushkukki1995-dot/AI_QA_Automation_Framework/actions/workflows/automation.yml/badge.svg?branch=main)](https://github.com/dhanushkukki1995-dot/AI_QA_Automation_Framework/actions/workflows/automation.yml) **[Explore the code](#inside-the-framework)** · **[Run a test](#quick-start)** · **[Read a report](#execution-reports)** · **[Run CI](#github-actions)**
+
 # AI QA Automation Framework
 
-[![AI QA Automation Pipeline](https://github.com/dhanushkukki1995-dot/AI_QA_Automation_Framework/actions/workflows/automation.yml/badge.svg?branch=main)](https://github.com/dhanushkukki1995-dot/AI_QA_Automation_Framework/actions/workflows/automation.yml)
+**What should a test prove?** A checkout total should add up to the cent. A protected API should reject an anonymous request. A language model should return JSON that a program can parse.
 
-**Build 2 — target v1.1.0** | 51 scenarios | Local regression: 51 passed | Build 2 cloud verification pending
+This Python framework turns each question into a readable Gherkin scenario. Pytest runs the steps, and a custom HTML report shows which check failed and what happened before it.
 
-## 1. Project Overview
+| Explore a suite | Local result | What it checks |
+| --- | ---: | --- |
+| [UI · SauceDemo](tests/ui/features/) | **17/17** | Login, inventory, sorting, cart changes, checkout and logout |
+| [API · DummyJSON](tests/api/features/ecommerce/dummyjson/) | **28/28** | Authentication, token refresh, product and user operations, schemas and error responses |
+| [AI · Ollama](tests/ai/features/chatbot.feature) | **6/6** | Expected answers, false assumptions, JSON syntax, response time and consistency |
 
-A scalable, modular and reusable hybrid automation framework designed to support UI, API and AI/LLM testing using Python and Behavior Driven Development (BDD).
+**Build 3 · v2.0.0 release candidate** · The table records a local regression run. The workflow badge tracks `main`. [See which suites run in CI](#github-actions).
 
-The framework integrates traditional software testing and AI response validation into a unified automation solution with centralized configuration, external test data, exception handling, logging, parallel execution and HTML reporting.
+## Follow one test from cart to checkout
 
-## 2. Technology Stack
-
-| Technology | Purpose |
-|---|---|
-| Python | Programming language |
-| Playwright | UI automation |
-| Requests | API automation |
-| Pytest | Test execution |
-| Pytest-BDD | Behavior Driven Development |
-| pytest-xdist | Parallel execution |
-| Gherkin | Feature and scenario definition |
-| Ollama | Local and CI runner LLM execution |
-| Llama 3.2 (3B) | AI model |
-| JSON | Configuration and test data |
-| JSON Schema | API response schema validation |
-| Ruff | Code quality checks |
-| Git | Version control |
-| GitHub Actions | Automated CI/CD and artifact publishing |
-| VS Code | Development environment |
-
-## 3. Applications Under Test
-
-| Module | Application | Test Cases |
-|---|---|---:|
-| UI Automation | SauceDemo | 17 |
-| API Automation | DummyJSON | 28 |
-| AI Automation | Ollama | 6 |
-| **Total** | | **51** |
-
-All 51 Build 2 scenarios passed in local regression on 15 December 2026. Build 1 passed all 41 scenarios in GitHub Actions (pipeline #4). Build 2 cloud verification is pending. See Sections 14 and 15 for validation history.
-
-## 4. Framework Architecture
-
-### UI Automation Flow
-
-Feature File → Step Definition → Page Method → Locator → Application
-
-### API Automation Flow
-
-Feature File → Step Definition → Service Method → API Client → API Endpoint
-
-### AI Automation Flow
-
-Feature File → Step Definition → Ollama Client → LLM Response → Response Evaluator
-
-All automation modules use centralized configuration, external test data, logging, exception handling and execution reporting.
-
-## 5. Project Structure
-
-```text
-AI_QA_Automation_Framework/
-├── .github/workflows/
-│   └── automation.yml
-├── .vscode/
-├── ai/
-│   ├── clients/
-│   └── evaluators/
-├── api/
-│   ├── clients/
-│   ├── endpoints/
-│   ├── schemas/
-│   ├── services/
-│   └── validators/
-├── config/
-│   ├── domains/
-│   └── settings/
-├── core/
-│   ├── exceptions/
-│   ├── logging/
-│   ├── reporting/
-│   └── utilities/
-├── features/
-│   ├── ai/
-│   ├── api/
-│   └── ui/
-│       ├── login.feature
-│       ├── inventory.feature
-│       ├── cart.feature
-│       ├── checkout.feature
-│       └── logout.feature
-├── hooks/
-├── step_definitions/
-│   ├── ai/
-│   ├── api/
-│   └── ui/
-│       ├── conftest.py
-│       ├── test_login_steps.py
-│       ├── test_inventory_steps.py
-│       ├── test_cart_steps.py
-│       ├── test_checkout_steps.py
-│       └── test_logout_steps.py
-├── test_data/
-│   ├── ai/
-│   ├── api/
-│   └── ui/
-│       ├── login_data.json
-│       ├── inventory_data.json
-│       ├── cart_data.json
-│       ├── checkout_data.json
-│       └── logout_data.json
-├── ui/
-│   ├── base/
-│   ├── locators/
-│   │   ├── login_locators.py
-│   │   ├── inventory_locators.py
-│   │   ├── cart_locators.py
-│   │   └── checkout_locators.py
-│   └── pages/
-│       ├── login_page.py
-│       ├── inventory_page.py
-│       ├── cart_page.py
-│       └── checkout_page.py
-├── .env.example
-├── .gitignore
-├── conftest.py
-├── pytest.ini
-├── requirements.txt
-└── README.md
-```
-
-## 6. Key Framework Features
-
-- Hybrid UI, API and AI automation.
-- Behavior Driven Development using Gherkin.
-- Page Object Model for UI automation.
-- Reusable API service and client layers.
-- Reusable AI client and response evaluator.
-- Centralized environment configuration.
-- External JSON-based test data.
-- Thin BDD step definitions.
-- Cross-browser execution support.
-- Headed and headless UI execution.
-- API authentication and schema validation.
-- Centralized exception handling.
-- Secure environment variable management.
-- Execution logging.
-- Custom HTML execution reports.
-- Screenshot capture on UI failures.
-- Configurable UI video recording.
-- IDE navigation across framework layers.
-- Modular and extensible architecture.
-- Configurable parallel execution using pytest-xdist.
-- Independent browser instances and per-test browser contexts and API clients.
-- Worker-specific execution logs.
-- Consolidated HTML reporting across parallel workers.
-- Parallel-safe screenshot and video capture.
-- Controller-managed artifact cleanup.
-- Sequential and parallel execution support.
-- GitHub-hosted CI/CD with independent UI, API and AI jobs.
-- Secure CI credential injection and downloadable execution artifacts.
-
-## 7. UI Automation
-
-Application: https://www.saucedemo.com/
-
-UI automation is implemented using Playwright and the Page Object Model.
-
-| UI Module | Test Cases | Coverage |
-|---|---:|---|
-| Login | 7 | Successful login, invalid credentials, missing fields and locked user |
-| Inventory | 3 | Product listing, product details and price sorting |
-| Cart | 3 | Single product, multiple products and product removal |
-| Checkout | 3 | Required field validation, order summary and order completion |
-| Logout | 1 | Successful logout |
-| **Total** | **17** | |
-
-UI scenarios use reusable page methods, dedicated XPath locators, shared BDD steps and external JSON test data.
-
-Supported browsers:
-
-- Chromium
-- Firefox
-- WebKit
-
-Total scenarios: 17
-
-## 8. API Automation
-
-Application: https://dummyjson.com/
-
-API automation is implemented using Python Requests with reusable service classes, endpoint constants and response validators.
-
-| API Module | Test Cases |
-|---|---:|
-| Authentication | 5 |
-| Products | 11 |
-| Users | 12 |
-| **Total** | **28** |
-
-Test coverage includes:
-
-- GET, POST, PUT, PATCH and DELETE operations.
-- Authentication and token refresh.
-- Positive and negative scenarios.
-- HTTP status code validation.
-- JSON response validation.
-- JSON schema validation.
-- Pagination, filtering and search.
-- Response time validation.
-
-DummyJSON simulates write operations without permanently modifying its underlying data.
-
-## 9. AI / LLM Automation
-
-Application: Ollama
-
-Model: llama3.2:3b
-
-Endpoint: http://localhost:11434/api/generate
-
-AI automation directly communicates with Ollama using API requests. Ollama runs on the local machine for local execution and on the GitHub-hosted runner for CI execution.
-
-| Test Case | Validation |
-|---|---|
-| TC_AI_001 | Factual accuracy |
-| TC_AI_002 | Mathematical accuracy |
-| TC_AI_003 | False assumption handling |
-| TC_AI_004 | JSON response format |
-| TC_AI_005 | Response performance |
-| TC_AI_006 | Response consistency |
-
-### Example BDD Scenario
+A backpack costs **$29.99** and a bike light costs **$9.99**. SauceDemo shows **$3.20** in tax. Would a test catch a checkout page that shows the correct total but the wrong tax?
 
 ```gherkin
-Scenario Outline: Verify AI response accuracy
-  Given AI test data "<test_case_id>"
-  When the user submits a prompt to the AI chatbot
-  Then the AI response should contain the expected answer
-
-  Examples:
-    | test_case_id |
-    | TC_AI_001    |
+Scenario: Verify checkout order summary and price calculation
+  When the user adds checkout products using test case "TC_CHECKOUT_002"
+  And the user opens the shopping cart
+  And the user proceeds to checkout
+  And the user submits checkout information using test case "TC_CHECKOUT_002"
+  Then the checkout order summary should match the expected details for "TC_CHECKOUT_002"
 ```
 
-### Example AI Validation
+**Yes.** The test checks each product, quantity and price. It reads the displayed amounts as Python `Decimal` values, compares each amount with the expected data and independently checks the arithmetic.
 
-| Parameter | Value |
-|---|---|
-| Prompt | What is the capital of India? |
-| Expected Answer | New Delhi |
-| Validation | Expected content is present in the AI response |
+| Subtotal | Tax | Expected total |
+| ---: | ---: | ---: |
+| $39.98 | $3.20 | **$43.18** |
 
-The current implementation uses deterministic assertions for basic response validation. JSON validation checks syntax, consistency checks expected content across responses, and the performance scenario uses a 60-second threshold. Model responses themselves are not guaranteed deterministic. The framework does not claim comprehensive semantic accuracy or hallucination detection.
+[Feature](tests/ui/features/checkout.feature) → [Step definition](tests/ui/step_definitions/test_checkout_steps.py) → [CheckoutPage](tests/ui/pages/checkout_page.py) → [XPath locators](tests/ui/locators/checkout_locators.py) · [Expected values](tests/ui/test_data/checkout_data.json)
 
-Total scenarios: 6
+## Quick start
 
-## 10. Prerequisites
+Use **Python 3.13** and Git. The commands below use Windows PowerShell. If you already have a checkout, start in its root directory and skip the clone.
 
-- Python 3.13
-- Git
-- Visual Studio Code
-- Ollama (for local AI execution; installed automatically in CI)
-- Internet connectivity for public UI and API applications
+```powershell
+git clone https://github.com/dhanushkukki1995-dot/AI_QA_Automation_Framework.git
+Set-Location AI_QA_Automation_Framework
+```
 
-## 11. Installation and Setup
+<details>
+<summary>Trying Build 3 before it merges into main?</summary>
 
-Create a Python virtual environment:
+Once the development branch is published, switch to it in your clone before continuing.
+
+```powershell
+git switch build-3/modular-framework
+```
+
+</details>
+
+### Set up and discover the tests
 
 ```powershell
 python -m venv .venv
-```
-
-Activate the virtual environment on Windows:
-
-```powershell
 .\.venv\Scripts\Activate.ps1
-```
-
-Install project dependencies:
-
-```powershell
 python -m pip install -r requirements.txt
 python -m pip check
-```
-
-### Pinned Direct Dependencies
-
-| Package | Version |
-|---|---|
-| pytest | 9.2.0 |
-| pytest-bdd | 9.0.1 |
-| pytest-xdist | 3.9.0 |
-| playwright | 1.65.3 |
-| requests | 2.34.2 |
-| jsonschema | 4.26.0 |
-| pytest-html | 4.2.0 |
-| python-dotenv | 1.2.4 |
-| ruff | 0.17.7 |
-
-Direct dependencies are pinned in `requirements.txt`; transitive dependencies are not individually locked. The installed environment passed `pip check`.
-
-Install Playwright browsers:
-
-```powershell
-python -m playwright install
-```
-
-Download the Ollama model:
-
-```powershell
-ollama pull llama3.2:3b
-```
-
-Ensure Ollama is running before executing AI tests.
-
-Create the local environment configuration (if `.env` does not already exist):
-
-```powershell
-Copy-Item .env.example .env
-```
-
-Configure `DUMMYJSON_QA_USERNAME` and `DUMMYJSON_QA_PASSWORD` in the local `.env` file.
-
-Never commit credentials or secrets to version control.
-
-## 12. Test Execution
-
-### UI Automation — Headed Mode
-
-```powershell
-python -m pytest step_definitions/ui --domain ecommerce --application saucedemo --environment qa --browser chromium --mode headed --video off
-```
-
-### UI Automation — Headless Mode
-
-```powershell
-python -m pytest step_definitions/ui --domain ecommerce --application saucedemo --environment qa --browser chromium --mode headless --video off
-```
-
-### API Automation
-
-```powershell
-python -m pytest step_definitions/api --domain ecommerce --application dummyjson --environment qa --mode headless --video off
-```
-
-### AI Automation
-
-```powershell
-python -m pytest step_definitions/ai --domain ai --application ollama --environment qa --mode headless --video off
-```
-
-### Test Collection
-
-```powershell
 python -m pytest --collect-only -q
 ```
 
-### Code Quality Validation
+Expect **51 tests collected**. Discovery requires no browser download, API credentials or running model. [Pinned dependencies](requirements.txt) · [Pytest markers](pytest.ini)
+
+### Watch the checkout test
+
+Install Chromium and run the example above in a visible browser. This test uses the public SauceDemo application.
 
 ```powershell
+python -m playwright install chromium
+python -m pytest tests/ui/step_definitions/test_checkout_steps.py -k price_calculation --domain ecommerce --application saucedemo --environment qa --browser chromium --mode headed --video off --keep-artifacts
+```
+
+## Run all three suites
+
+Run each command separately from the repository root. Each suite uses its own application settings. The commands preserve previous logs, screenshots and videos.
+
+### UI · Playwright
+
+```powershell
+python -m pytest tests/ui --domain ecommerce --application saucedemo --environment qa --browser chromium --mode headless --video retain-on-failure -n 3 --keep-artifacts
+```
+
+[Login · 7](tests/ui/features/login.feature) · [Inventory · 3](tests/ui/features/inventory.feature) · [Cart · 3](tests/ui/features/cart.feature) · [Checkout · 3](tests/ui/features/checkout.feature) · [Logout · 1](tests/ui/features/logout.feature)
+
+For Firefox or WebKit, install the matching Playwright browser and change `--browser`. Use `-n 0` to debug sequentially.
+
+### API · Requests and JSON Schema
+
+Copy the example only if you need a new local file. Set `DUMMYJSON_QA_USERNAME` and `DUMMYJSON_QA_PASSWORD` in `.env` before running authentication tests. Keep credentials out of Git.
+
+```powershell
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+```
+
+```powershell
+python -m pytest tests/api --domain ecommerce --application dummyjson --environment qa -n 2 --keep-artifacts
+```
+
+[Authentication · 5](tests/api/features/ecommerce/dummyjson/auth.feature) · [Products · 11](tests/api/features/ecommerce/dummyjson/product.feature) · [Users · 12](tests/api/features/ecommerce/dummyjson/user.feature)
+
+DummyJSON simulates writes. A successful create or update response does not guarantee a later GET will return that change.
+
+### AI · Ollama and Llama 3.2
+
+Start [Ollama](https://ollama.com/) locally. The [AI configuration](config/domains/ai.json) targets `http://localhost:11434`. Run sequentially so concurrent prompts do not compete for the same model.
+
+```powershell
+ollama pull llama3.2:3b
+python -m pytest tests/ai --domain ai --application ollama --environment qa -n 0 --keep-artifacts
+```
+
+<details>
+<summary><strong>What does a passing AI test actually prove?</strong></summary>
+
+| Test | Assertion |
+| --- | --- |
+| TC_AI_001–003 | The reply contains the expected text, ignoring case. |
+| TC_AI_004 | Python can parse the reply as JSON. The check does not verify the requested colours or array length. |
+| TC_AI_005 | Ollama reports a generation duration above zero and at most 60 seconds. |
+| TC_AI_006 | Each of three replies contains the expected answer. The wording may vary. |
+
+These checks can catch regressions in specific prompts. A reply can contain the expected words and still be factually wrong.
+
+[Prompts and thresholds](tests/ai/test_data/chatbot_data.json) · [Evaluator implementation](tests/ai/evaluators/response_evaluator.py)
+
+</details>
+
+## Inside the framework
+
+Each suite keeps its features, steps, fixtures and test data together. Shared code handles configuration, logging, exception handling and reports.
+
+```mermaid
+flowchart LR
+    A[Gherkin scenarios] --> B[pytest-bdd steps]
+    B --> C[Page objects]
+    B --> D[API services]
+    B --> E[Ollama client]
+    C --> F[Playwright assertions]
+    D --> G[Response and schema checks]
+    E --> H[LLM response checks]
+    F --> I[HTML report]
+    G --> I
+    H --> I
+```
+
+| Task | Start here |
+| --- | --- |
+| Change a browser interaction | [Pages](tests/ui/pages/) · [Locators](tests/ui/locators/) · [BasePage](tests/ui/base/base_page.py) |
+| Reuse a login or cart step | [Shared UI steps](tests/ui/conftest.py) · [UI step definitions](tests/ui/step_definitions/) |
+| Trace an API request | [Steps](tests/api/step_definitions/ecommerce/dummyjson/) · [Services](tests/api/services/ecommerce/dummyjson/) · [Endpoints](tests/api/endpoints/ecommerce/dummyjson_endpoints.py) · [Schemas](tests/api/schemas/ecommerce/dummyjson/) |
+| Change a model check | [AI steps](tests/ai/step_definitions/test_chatbot_steps.py) · [Client](tests/ai/clients/ollama_client.py) · [Evaluator](tests/ai/evaluators/response_evaluator.py) |
+| Configure a run | [Domains](config/domains/) · [Shared fixtures](conftest.py) · [Data loader](core/utilities/test_data_manager.py) |
+| Trace a failure | [Exception handling](core/exceptions/) · [Reporting hooks](hooks/reporting_hooks.py) · [HTML renderer](core/reporting/html_reporter.py) |
+
+## Execution reports
+
+Open the HTML path printed at the end of a run. Each invocation produces one report, even when multiple pytest-xdist workers run tests in parallel. Running all three commands produces three reports.
+
+```text
+reports/<domain>/<application>/<environment>/<execution_id>/execution_report.html
+```
+
+**Open the newest report** from PowerShell.
+
+```powershell
+$latest = Get-ChildItem reports -Recurse -Filter execution_report.html | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+if ($latest) { Invoke-Item $latest.FullName }
+```
+
+Expand a failed scenario to review its steps and exception details. For UI failures, check the screenshot and retained video when available. Worker logs live under `logs/`. Review evidence for sensitive information before sharing.
+
+> **Keep your evidence.** Without `--keep-artifacts`, the controller clears earlier logs, screenshots and videos before execution. Avoid running separate pytest sessions simultaneously in the same checkout.
+
+## GitHub Actions
+
+[Open the pipeline](https://github.com/dhanushkukki1995-dot/AI_QA_Automation_Framework/actions/workflows/automation.yml) · [Inspect the workflow](.github/workflows/automation.yml)
+
+| Trigger | Suites after Ruff passes | Scenarios |
+| --- | --- | ---: |
+| Push to `main` or same-repository PR targeting `main` | UI + API | 45 |
+| Fork PR targeting `main` | UI only | 17 |
+| Manual run with AI enabled | UI + API + AI | **51** |
+| Manual run with AI disabled | UI + API | 45 |
+
+For a full run, go to **Actions → AI QA Automation Pipeline → Run workflow**. Select the branch, enable **Execute Ollama AI automation** and check the commit SHA. The Ubuntu runner starts its own Ollama service and downloads the model.
+
+Configure the two DummyJSON variables as repository secrets for the API job. Fork PRs skip that job. Download the available `ui-execution-artifacts`, `api-execution-artifacts` and `ai-execution-artifacts` from the run summary within seven days.
+
+<details>
+<summary>Local quality checks and release history</summary>
+
+Run the full local checks, then reproduce the narrower CI selection if needed.
+
+```powershell
+python -m ruff check . --no-cache
 python -m ruff check . --select E9,F401,F811,F821,F841
 ```
 
-### Parallel Test Execution
+| Build | Milestone | Recorded result |
+| --- | --- | --- |
+| 3 | Moved UI, API and AI into suite-specific folders with shared infrastructure | 51 local passes |
+| 2 | Added inventory, cart, checkout and logout | 51 local passes |
+| 1 | Introduced the hybrid pipeline and parallel execution | 41 passes in manual GitHub Actions run #4 |
 
-Sequential execution remains the default. Use `-n` to specify the number of pytest-xdist workers; `-n 0` explicitly selects sequential execution.
+</details>
 
-| Automation Type | Recommended Workers | Test Scenarios |
-|---|---:|---:|
-| UI | 3 | 17 |
-| API | 2 | 28 |
-| AI/LLM | Sequential | 6 |
-| **Total** | | **51** |
+---
 
-Run the following commands separately, in order, to execute the full regression while preserving artifacts between modules.
-
-**UI — Parallel execution**
-
-```powershell
-python -m pytest step_definitions/ui --domain ecommerce --application saucedemo --environment qa --browser chromium --mode headless --video retain-on-failure -n 3
-```
-
-**API — Parallel execution**
-
-```powershell
-python -m pytest step_definitions/api --domain ecommerce --application dummyjson --environment qa --mode headless --video off -n 2 --keep-artifacts
-```
-
-**AI/LLM — Sequential execution**
-
-```powershell
-python -m pytest step_definitions/ai --domain ai --application ollama --environment qa --mode headless --video off -n 0 --keep-artifacts
-```
-
-Worker counts are recommendations, not hardcoded restrictions. AI tests run sequentially to minimize local model resource contention.
-
-## 13. Execution Reporting
-
-The framework generates custom HTML execution reports containing:
-
-- Execution summary.
-- Passed and failed scenarios.
-- BDD scenario and step details.
-- Execution duration.
-- Exception and failure information.
-- UI failure screenshots.
-- UI video evidence when enabled.
-
-Report directory structure:
-
-```text
-reports/
-└── domain/
-    └── application/
-        └── environment/
-            └── execution_id/
-                └── execution_report.html
-```
-
-### Parallel Reporting and Logging
-
-Workers maintain independent execution records and transfer them to the pytest controller at session completion. The controller merges the records and generates one consolidated HTML report per invocation.
-
-Worker-specific log files are stored under `logs/<domain>/<application>/<environment>/` with filenames such as `execution_gw0_<timestamp>_<uuid>.log`. Sequential execution uses the worker identifier `main`.
-
-The controller clears previous screenshots, videos and logs before execution by default. Workers skip cleanup. Use `--keep-artifacts` to preserve previous evidence.
-
-### Known Limitations
-
-- Public API response times may vary with network and service availability.
-- Unexpected worker termination may result in incomplete report records.
-- Simultaneous independent pytest sessions sharing artifact directories are not supported.
-- AI/LLM sequential execution is recommended for local resource management.
-- No controlled sequential-versus-parallel performance benchmark has been completed.
-
-## 14. Local Regression Results
-
-### Build 2 — Final Local Regression (15 December 2026)
-
-| Module | Workers | Total | Passed | Failed | Duration |
-|---|---:|---:|---:|---:|---:|
-| UI Automation | 3 | 17 | 17 | 0 | 14.31 s |
-| API Automation | 2 | 28 | 28 | 0 | 11.17 s |
-| AI/LLM Automation | Sequential | 6 | 6 | 0 | 23.50 s |
-| **Total** | | **51** | **51** | **0** | **48.98 s** |
-
-**Pass rate: 100%.** No errors or skipped scenarios were reported. UI ran in Chromium headed mode with failure video retention; API and AI ran headless with video disabled. Durations are the sum of three separately reported executions, not a single wall-clock measurement. Results were verified from the local HTML reports.
-
-### Build 1 — Historical Local Validation
-
-### Confirmed Baseline Before Parallel Execution Changes
-
-| Module | Total | Passed | Failed |
-|---|---:|---:|---:|
-| UI Automation | 7 | 7 | 0 |
-| API Automation | 28 | 28 | 0 |
-| AI Automation | 6 | 6 | 0 |
-| **Total** | **41** | **41** | **0** |
-
-**Baseline Pass Rate: 100%**
-
-### Parallel Execution Validation
-
-| Module | Workers | Result |
-|---|---:|---|
-| UI Automation | 3 | 7/7 passed in 7.79 seconds (headed, video off) |
-| API Automation | 3 | 26/28 passed; two HTTPS timeouts |
-| API Automation (rerun) | 2 | 28/28 passed, confirmed by user |
-| Parallel failure evidence | 3 | Temporary validation completed, confirmed by user |
-
-The exact cause of the initial API timeouts remains unconfirmed. No timeout or automatic retry changes were introduced. The final post-parallel local combined regression was not separately confirmed; the complete cloud regression subsequently passed (Section 15).
-
-## 15. CI/CD Integration
-
-GitHub Actions executes the framework on GitHub-hosted Ubuntu runners using Python 3.13. The workflow is defined in `.github/workflows/automation.yml`. No self-hosted runner or running local laptop is required.
-
-### Workflow Architecture
-
-```mermaid
-flowchart TD
-    A[Push / Pull request / Manual trigger] --> B[Code quality validation]
-    B --> C[UI: Chromium, 3 workers]
-    B --> D[API: DummyJSON, 2 workers]
-    B --> E[AI: Ollama, sequential, manual only]
-    C --> F[UI artifacts]
-    D --> G[API artifacts]
-    E --> H[AI artifacts]
-```
-
-Each job checks out the repository, configures Python and installs the pinned direct dependencies. Ruff must pass before the automation jobs start. Jobs run in independent runner environments and can execute concurrently.
-
-### Triggers
-
-| Trigger | Ruff | UI | API | AI |
-|---|---|---|---|---|
-| Push to main | Yes | Yes | Yes | No |
-| Same-repository pull request to main | Yes | Yes | Yes | No |
-| Fork pull request to main | Yes | Yes | No | No |
-| Manual, run_ai enabled | Yes | Yes | Yes | Yes |
-| Manual, run_ai disabled | Yes | Yes | Yes | No |
-
-AI is manual initially to limit repeated model installation and runner usage. GitHub-hosted execution in a private repository consumes the account's Actions allowance.
-
-### Action Versions and Runtime
-
-| Action | Version |
-|---|---|
-| actions/checkout | v5 |
-| actions/setup-python | v6 |
-| actions/upload-artifact | v6 |
-
-These upgraded actions support Node.js 24. The workflow uses major-version references, not immutable commit SHA pins.
-
-### Secure Credential Configuration
-
-In the repository, navigate to **Settings → Secrets and variables → Actions → New repository secret** and configure:
-
-| Secret name | Purpose |
-|---|---|
-| DUMMYJSON_QA_USERNAME | DummyJSON authentication username |
-| DUMMYJSON_QA_PASSWORD | DummyJSON authentication password |
-
-Credentials are injected only into the API test execution step. The API job is skipped for fork pull requests. Workflow token permissions are restricted to `contents: read`. Do not commit `.env` or print credentials in logs. Only trusted contributors should be permitted to modify workflows that access secrets.
-
-### Job Execution Strategy
-
-| Job | Execution | Timeout |
-|---|---|---:|
-| Code quality | Ruff selected checks | 10 minutes |
-| UI | Chromium headless, 3 workers, retain failure video | 15 minutes |
-| API | Requests, 2 workers | 15 minutes |
-| AI | Ollama, sequential | 30 minutes |
-
-The UI job installs Chromium and its Linux dependencies. The API job uses repository secrets. The AI job installs Ollama, starts and checks its local HTTP service, pulls `llama3.2:3b`, verifies the model and runs six AI scenarios. The endpoint is local to the runner (`http://localhost:11434`), not the developer's machine. No paid LLM API key is required. The installer and model tag are not immutable version locks.
-
-### Manual Full Regression
-
-1. Open the repository's Actions tab.
-2. Select **AI QA Automation Pipeline**.
-3. Click **Run workflow** and select `main`.
-4. Enable **Execute Ollama AI automation** (`run_ai`).
-5. Run the workflow and inspect each job's test output.
-
-### CI Reports and Artifacts
-
-| Artifact package | Contents |
-|---|---|
-| ui-execution-artifacts | HTML report, logs and available screenshots/videos |
-| api-execution-artifacts | HTML report and logs |
-| ai-execution-artifacts | HTML report and logs |
-
-Artifact upload is attempted even after test failures. Retention is seven days. Open the workflow run's Summary, download the ZIP packages, extract them and open `execution_report.html` in a browser. Failure screenshots and videos may be absent when all tests pass. Worker-specific logs and consolidated BDD reports were verified in the final cloud run.
-
-### Verified Build 1 CI/CD Results
-
-| Pipeline | Trigger | Result |
-|---|---|---|
-| #1 | Push | UI 7/7 and API 28/28 passed; AI intentionally skipped |
-| #2 | Manual | All 41 passed; Node.js 20 deprecation warnings |
-| #3 | Push | Code quality, UI and API jobs succeeded after action upgrades; AI skipped |
-| #4 | Manual | All 41 passed; zero warnings; three artifact packages verified |
-
-Build 1 final cloud regression (pipeline #4):
-
-| Module | Total | Passed | Failed | Skipped |
-|---|---:|---:|---:|---:|
-| UI | 7 | 7 | 0 | 0 |
-| API | 28 | 28 | 0 | 0 |
-| AI/LLM | 6 | 6 | 0 | 0 |
-| **Total** | **41** | **41** | **0** | **0** |
-
-**Pass rate: 100%. Warnings: 0.** Results and artifact contents were confirmed by the project owner. This is a verified run, not a guarantee of future public-service availability or model behavior. Pull-request triggers are configured but have not been separately demonstrated in the recorded runs.
-
-### Build 1 Release Status
-
-Target release: `v1.0.0` — hybrid UI, API and AI automation with parallel execution and GitHub Actions CI/CD. Final cloud regression and artifact verification are complete. Release publication has not been confirmed.
-
-### Build 2 Release Status
-
-Target release: `v1.1.0` — expanded SauceDemo coverage for inventory, cart, checkout and logout. All 51 local scenarios passed. GitHub Actions verification and release publication are pending. Repository visibility has not been confirmed; badge and run details may require authorized access.
-
-## 16. Future Enhancements
-
-- AI chatbot UI automation.
-- Extended AI response evaluation.
-- Prompt injection and security testing.
-- Additional AI model support.
-- Further application and end-to-end workflow coverage.
-
-## 17. Author
-
-**Dhanush Ramesh**
-
-Senior QA Engineer
+**Dhanush Ramesh** · Senior QA Engineer · [GitHub](https://github.com/dhanushkukki1995-dot) · [Back to top](#ai-qa-automation-framework)

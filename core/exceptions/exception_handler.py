@@ -5,7 +5,7 @@ Supports UI, API, AI and core framework operations.
 """
 
 import logging
-from contextlib import contextmanager
+from contextlib import contextmanager, suppress
 from datetime import UTC, datetime
 
 from core.exceptions.exception_classifier import ExceptionClassifier
@@ -50,10 +50,9 @@ class ExceptionHandler:
             }
         )
 
-        try:
+        # Some exception classes prohibit custom attributes. Logging still runs.
+        with suppress(AttributeError, TypeError):
             error._framework_exception_details = dict(exception_details)
-        except Exception:
-            pass
         cls._log_exception(exception_details)
 
         return exception_details
@@ -82,15 +81,14 @@ class ExceptionHandler:
                 details["message"],
             )
 
-        except Exception:
-            # Logging failure must not interrupt
-            # the original automation operation.
+        except Exception:  # noqa: BLE001 - Custom log handlers may raise arbitrary errors.
+            ExceptionHandler._fallback("Centralized exception logging failed.")
 
-            try:
-                logging.getLogger("FrameworkFallback").error("Centralized exception logging failed.")
-
-            except Exception:
-                pass
+    @staticmethod
+    def _fallback(message: str) -> None:
+        """Make a final logging attempt without losing the original traceback."""
+        with suppress(Exception):
+            logging.getLogger("FrameworkFallback").error(message)
 
     # ========================================================
     # SAFE EXCEPTION HANDLING
@@ -112,12 +110,9 @@ class ExceptionHandler:
                 module=module,
             )
 
-        except Exception:
-            try:
-                logging.getLogger("FrameworkFallback").error("Centralized exception handling failed.")
-
-            except Exception:
-                pass
+        except Exception:  # noqa: BLE001 - Preserve the original error if classification fails.
+            cls._fallback("Centralized exception handling failed.")
+            return None
 
     # ========================================================
     # REUSABLE EXCEPTION GUARD

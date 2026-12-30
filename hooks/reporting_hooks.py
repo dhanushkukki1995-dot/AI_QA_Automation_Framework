@@ -1,3 +1,4 @@
+"""Collect BDD steps and merge worker results into one HTML report."""
 import base64
 from pathlib import Path
 from time import perf_counter
@@ -150,7 +151,6 @@ def pytest_testnodedown(node, error):
     if records is not None:
         records.update(getattr(node, "workeroutput", {}).get("framework_report_records", {}))
 
-@pytest.hookimpl(trylast=True)
 # Generate consolidated execution report
 @pytest.hookimpl(trylast=True)
 def pytest_sessionfinish(session, exitstatus):
@@ -168,9 +168,10 @@ def pytest_sessionfinish(session, exitstatus):
     collection_errors = sum(isinstance(r, pytest.CollectReport) and r.failed for r in terminal.stats.get("error", [])) if terminal else 0
     try:
         HTMLReporter.write_report(paths, config.framework_report_settings, list(config.framework_report_records.values()), perf_counter() - config.framework_report_start, int(exitstatus), collection_errors)
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 - Report rendering must preserve existing test failures.
         config.framework_report_error = type(exc).__name__
-        if session.exitstatus == 0: session.exitstatus = pytest.ExitCode.INTERNAL_ERROR
+        if session.exitstatus == 0:
+            session.exitstatus = pytest.ExitCode.INTERNAL_ERROR
 
 
 def pytest_terminal_summary(terminalreporter, exitstatus, config):

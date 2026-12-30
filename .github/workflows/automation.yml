@@ -61,7 +61,7 @@ jobs:
       - name: Install Chromium
         run: python -m playwright install --with-deps chromium
       - name: Execute UI tests
-        run: python -m pytest step_definitions/ui --domain ecommerce --application saucedemo --environment qa --browser chromium --mode headless --video retain-on-failure -n 3
+        run: python -m pytest tests/ui --domain ecommerce --application saucedemo --environment qa --browser chromium --mode headless --video retain-on-failure -n 3
       - name: Publish UI artifacts
         if: always()
         uses: actions/upload-artifact@v6
@@ -96,7 +96,7 @@ jobs:
         env:
           DUMMYJSON_QA_USERNAME: ${{ secrets.DUMMYJSON_QA_USERNAME }}
           DUMMYJSON_QA_PASSWORD: ${{ secrets.DUMMYJSON_QA_PASSWORD }}
-        run: python -m pytest step_definitions/api --domain ecommerce --application dummyjson --environment qa --mode headless --video off -n 2
+        run: python -m pytest tests/api --domain ecommerce --application dummyjson --environment qa --mode headless --video off -n 2
       - name: Publish API artifacts
         if: always()
         uses: actions/upload-artifact@v6
@@ -148,7 +148,7 @@ jobs:
       - name: Verify AI model
         run: ollama list
       - name: Execute AI tests
-        run: python -m pytest step_definitions/ai --domain ai --application ollama --environment qa --mode headless --video off -n 0
+        run: python -m pytest tests/ai --domain ai --application ollama --environment qa --mode headless --video off -n 0
       - name: Publish AI artifacts
         if: always()
         uses: actions/upload-artifact@v6
