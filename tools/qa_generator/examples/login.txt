@@ -1,0 +1,1 @@
+A registered customer who enters valid login credentials is redirected to the products page. An incorrect password keeps the customer on the login page and displays an invalid credentials message.

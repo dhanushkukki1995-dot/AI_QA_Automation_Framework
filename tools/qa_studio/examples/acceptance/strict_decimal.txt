@@ -1,0 +1,1 @@
+The temperature must be between -10.5 and 20.5 exclusive. Use 1 decimal place. Valid values must be accepted. Invalid values must display "Out of range".
