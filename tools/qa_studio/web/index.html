@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- QAForge AI | Compose requirements, review scenarios and export approved cases. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QAForge AI · Scenario studio</title><link rel="stylesheet" href="style.css"><script defer src="studio.js"></script><meta name="description" content="Local test case design and document review"></head>
+<body>
+<header><nav>
+<strong><svg viewBox="0 0 36 36" width="32" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#72ebc4"/><g stroke="#0d2337" stroke-width="3" fill="none" stroke-linecap="round"><circle cx="17" cy="17" r="9"/><path d="M21 21l7 7m-15-11 3 3 5-6"/></g></svg>QAForge AI</strong>
+<span id="model">Local workspace</span>
+<button id="historyBtn"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v6l4 2"/></svg>History</button>
+<button id="theme" aria-label="Toggle dark mode" title="Switch theme"><svg viewBox="0 0 24 24"><path d="M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z"/></svg></button>
+</nav></header>
+<main><div class="bar heading"><h1>Scenario studio</h1><button id="reset">＋ New draft</button></div>
+<div class="layout">
+<section id="composer">
+<h2>Requirement</h2>
+<p class="help">Paste your user story or upload a document.</p>
+<div class="bar imports"><button id="upload">Upload document</button>
+<input id="file" type="file" accept=".pdf,.docx,.txt" hidden></div>
+<textarea id="story" maxlength="4000" aria-label="Business requirements or user story" placeholder="As a customer, I want to…&#10;Acceptance criteria…"></textarea>
+<div class="bar hint"><span>PDF · DOCX · TXT · 5 MB max</span><span id="chars">0 / 4000</span></div>
+<h3>Test case categories</h3>
+<div class="types">
+<label><input type="checkbox" checked value="positive">Positive</label><label><input type="checkbox" checked value="negative">Negative</label>
+<label><input type="checkbox" value="boundary">Boundary</label><label><input type="checkbox" value="edge">Edge</label>
+</div>
+<div class="bar"><b id="countLabel">Target per category</b><div id="count" role="group" aria-label="Target per category"><button aria-pressed="true">1</button><button aria-pressed="false">2</button><button aria-pressed="false">3</button></div></div>
+<button class="primary" id="generate">Generate 2 test cases →</button>
+</section>
+<section id="review">
+<div class="bar"><h2>Test case review</h2><span id="total"></span></div>
+<p id="message" role="status"></p>
+<p id="notes" role="status" hidden></p><div id="preview">
+<h3>Your scenarios will appear here</h3>
+<p>Review the results and download your selection.</p>
+<div class="formats"><span>Gherkin</span><span>Excel</span><span>CSV</span><span>JSON</span></div>
+</div>
+<div id="results" hidden>
+<h3 id="featureName" hidden></h3>
+<details id="sharedNotes" hidden><summary>Shared assumptions</summary><div></div></details>
+<details><summary>Original requirement</summary><p id="context"></p></details>
+<details id="ruleReview" hidden><summary>Extracted business rules</summary><div id="ruleList"></div></details>
+<div id="stats" class="formats"></div>
+<details id="outlineView" open><summary>Gherkin preview</summary><pre id="outlineText" tabindex="0"></pre></details>
+<div class="bar tools"><input type="search" id="search" aria-label="Search scenarios" placeholder="Search scenarios…">
+<select id="filter" aria-label="Filter by category"></select></div>
+<div class="bar actions"><label><input id="all" type="checkbox">Select visible</label>
+<select id="format" aria-label="Export format"><option value="feature">Gherkin</option><option value="xlsx">Excel</option><option value="csv">CSV</option><option value="json">JSON</option></select>
+<button id="save" class="primary" disabled>Download</button></div>
+<div id="cases"></div><p id="noMatch" hidden>No matches. Clear the search or change the filter.</p>
+</div></section></div>
+<footer>QAForge AI · From Requirements to Quality. <span>Created by Dhanush S R</span></footer>
+</main>
+<dialog id="drawer"><div class="bar"><h2>History</h2><button id="close">Close</button></div><p>Last 30 original generations on this device.</p>
+<input type="search" id="find" placeholder="Search history…" aria-label="Search history"><div id="history"></div></dialog>
+<dialog id="importer" aria-labelledby="importTitle">
+<div class="bar"><h2 id="importTitle">Review document text</h2><button id="cancelImport">Cancel</button></div>
+<p id="fileName"></p>
+<p>Keep the relevant requirement and remove sensitive details. Check tables and page breaks. Generated requirements are saved in local history.</p>
+<textarea rows="10" id="previewText" aria-label="Review extracted text"></textarea>
+<p id="importInfo" role="status"></p>
+<div class="bar"><button id="selection">Keep selected text</button><button id="apply" class="primary">Use this text</button></div>
+</dialog>
+<script defer src="documents.js"></script></body></html>

@@ -1,0 +1,15 @@
+local/
+
+# Generated acceptance test artifacts
+examples/acceptance/*.xlsx
+examples/acceptance/*.csv
+examples/acceptance/*.json
+examples/acceptance/summary.txt
+TEST_REPORT.txt
+
+# Generated acceptance test artifacts
+examples/acceptance/*.xlsx
+examples/acceptance/*.csv
+examples/acceptance/*.json
+examples/acceptance/summary.txt
+TEST_REPORT.txt

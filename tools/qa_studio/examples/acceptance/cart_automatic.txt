@@ -1,0 +1,5 @@
+A customer can add a product to the shopping cart.
+The minimum allowed quantity is 1 and the maximum allowed quantity is 10.
+Valid quantities must be added successfully.
+Invalid quantities must display "Quantity must be between 1 and 10".
+The shopping cart must remain unchanged when an invalid quantity is entered.

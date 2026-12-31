@@ -1,0 +1,1 @@
+A customer can apply a discount coupon during checkout. The coupon provides a 10% discount on orders worth ₹1,000 or more, with a maximum discount of ₹500. Expired and invalid coupons must be rejected. The final payable amount must reflect the applied discount.

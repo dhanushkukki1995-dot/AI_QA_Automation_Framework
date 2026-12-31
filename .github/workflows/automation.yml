@@ -1,6 +1,6 @@
 # File: automation.yml
 # Module: CI/CD Integration
-# Description: GitHub Actions pipeline for UI, API and AI automation.
+# Description: GitHub Actions pipeline for UI, API, AI and QAForge checks.
 
 name: AI QA Automation Pipeline
 
@@ -41,6 +41,40 @@ jobs:
         run: python -m pip install -r requirements.txt
       - name: Validate code quality
         run: python -m ruff check . --select E9,F401,F811,F821,F841
+
+  # QAForge uses deterministic examples and simulated model responses in CI.
+  qaforge:
+    name: QAForge AI checks
+    needs: code-quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            tools/qa_studio/requirements.txt
+      - name: Install framework and studio dependencies
+        run: python -m pip install -r requirements.txt -r tools/qa_studio/requirements.txt
+      - name: Run generator unit tests
+        run: python -m unittest discover -s tools/qa_generator -t . -p '*checks.py'
+      - name: Run studio unit tests
+        run: python -m unittest discover -s tools/qa_studio -t . -p '*checks.py'
+      - name: Check offline examples and exports
+        run: python -m tools.qa_studio.acceptance
+      - name: Publish QAForge acceptance reports
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: qaforge-acceptance
+          path: reports/qaforge/acceptance-*/
+          retention-days: 7
+          if-no-files-found: warn
 
   # UI automation
   ui-automation:
@@ -159,4 +193,3 @@ jobs:
             logs/
           retention-days: 7
           if-no-files-found: warn
-          

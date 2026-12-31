@@ -1,0 +1,4 @@
+Formula: score = correct answers * 4 - incorrect answers * 1
+Example: correct answers = 8; incorrect answers = 2
+Example: correct answers = 6; incorrect answers = 4
+Example: correct answers = 4; incorrect answers = 6

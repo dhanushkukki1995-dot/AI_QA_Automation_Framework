@@ -1,0 +1,57 @@
+<!doctype html>
+<!-- Build 4 | Offline scenario review and selective Gherkin export. -->
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scenario review · AI QA</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:960px;padding:36px 5%;color:#142944;background:#f3f6fa;font:16px/1.55 system-ui;overflow-wrap:anywhere}
+header,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{font-size:13px;color:#485c76}b{color:#12625c;letter-spacing:1.4px}h1{letter-spacing:-1px;font-size:32px;margin:28px 0 4px}
+p{margin:0 0 20px;color:#50617a}section,article{border:1px solid #d8e1ec;border-radius:14px;padding:21px;margin-bottom:16px;background:white}
+section{background:#142944;color:white;white-space:pre-wrap}small{display:block;color:#88e2ce;letter-spacing:2px;font-weight:700;margin-bottom:7px}
+span{font:600 13px system-ui;color:#36635c}label,button{cursor:pointer;font-weight:600;font-size:15px}input{accent-color:#08756b;width:18px;height:18px;vertical-align:middle}
+article:has(:checked){border-color:#108577;box-shadow:0 0 0 1px #108577}h2{font-size:19px;margin:12px 0}
+dl{display:grid;grid-template-columns:68px 1fr;margin:0;gap:5px}dt{font-weight:650;color:#40618e}dd{margin:0}
+footer{position:sticky;bottom:0;background:#f3f6fa;padding:16px 0;border-top:1px solid #ccd7e5}
+button{border:none;background:#086960;color:white;padding:13px 18px;border-radius:9px}button:disabled{background:#53677c;cursor:default}
+</style>
+<header><b>AI QA / TEST DESIGN</b><div id="source"></div></header>
+<h1>Review scenarios</h1>
+<p>Check each outcome against the requirement. Select the cases to include in your feature file.</p>
+<section><small>REQUIREMENT</small><div id="requirement"></div></section>
+<main></main>
+<p>Selections reset on refresh. Export before closing. Step definitions still need to be connected.</p>
+<footer><strong aria-live="polite"></strong><button disabled>Download selected .feature</button></footer>
+<template><article><div class="bar"><span></span><label><input type="checkbox"> Include</label></div>
+<h2></h2><dl><dt>Given</dt><dd></dd><dt>When</dt><dd></dd><dt>Then</dt><dd></dd></dl></article></template>
+<script>
+const data = __RECORD__;
+const blocks = __BLOCKS__;
+const button = document.querySelector('button');
+document.querySelector('#source').textContent = data.source;
+document.querySelector('#requirement').textContent = data.requirement;
+const cases = Object.entries(data.cases).flatMap(([type, group]) => group.map(item => ({type, ...item})));
+const checks = cases.map((item, i) => {
+  const card = document.querySelector('template').content.firstElementChild.cloneNode(true);
+  card.querySelector('span').textContent = 'TC_DRAFT_' + String(i+1).padStart(3,'0') + '  /  ' + item.type.toUpperCase();
+  card.querySelector('h2').textContent = item.title;
+  card.querySelectorAll('dd').forEach((field, j) => field.textContent = item[['given','when','then'][j]]);
+  document.querySelector('main').append(card);
+  return card.querySelector('input');
+});
+function update() {
+  const count = checks.filter(c => c.checked).length;
+  document.querySelector('strong').textContent = count + ' of ' + checks.length + ' selected';
+  button.disabled = !count;
+}
+document.addEventListener('change', update);
+update();
+button.onclick = () => {
+  const selected = blocks.filter((block,i) => i === 0 || checks[i-1].checked);
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([selected.join('\n\n')+'\n'], {type:'text/plain'}));
+  link.download = 'reviewed.feature';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+};
+</script></html>

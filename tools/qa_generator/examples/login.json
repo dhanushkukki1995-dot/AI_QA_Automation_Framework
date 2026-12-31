@@ -1,0 +1,18 @@
+{
+  "positive": [
+    {
+      "title": "Sign in with valid credentials",
+      "given": "the registered customer is on the login page",
+      "when": "the customer enters valid login credentials",
+      "then": "the customer should be redirected to the products page"
+    }
+  ],
+  "negative": [
+    {
+      "title": "Reject an incorrect password",
+      "given": "the registered customer is on the login page",
+      "when": "the customer submits a valid username and an incorrect password",
+      "then": "the customer should remain on the login page and see an invalid credentials message"
+    }
+  ]
+}

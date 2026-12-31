@@ -1,0 +1,1 @@
+A registered customer can transfer money to an existing beneficiary. The minimum transfer amount is ₹1 and the maximum is ₹50,000 per transaction. Transfers exceeding the available balance must be rejected. Successful transfers must update the account balance and generate a unique transaction reference number.
